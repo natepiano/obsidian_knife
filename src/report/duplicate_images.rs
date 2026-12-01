@@ -301,7 +301,7 @@ impl ObsidianRepository {
                 }
 
                 let report_writer =
-                    ReportWriter::new(images.clone()).with_validated_config(validated_config);
+                    ReportWriter::new(images).with_validated_config(validated_config);
 
                 let duplicate_images_table = DuplicateImagesTable {
                     image_hash,

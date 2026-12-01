@@ -177,7 +177,7 @@ impl ObsidianRepository {
             matches_by_text
                 .entry(key)
                 .or_default()
-                .push(match_info.clone());
+                .push(match_info);
         }
 
         // sorted_keys gives BackPopulateTable sections deterministic order.

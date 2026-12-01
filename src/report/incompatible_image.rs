@@ -90,7 +90,7 @@ impl ReportDefinition for IncompatibleImagesReport<'_> {
 
             if image.references.is_empty() {
                 rows.push(vec![
-                    image_file_link.clone(),
+                    image_file_link,
                     incompatibility_type.to_string(),
                     WILL_DELETE.to_string(),
                     NOT_REFERENCED.to_string(),

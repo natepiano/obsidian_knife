@@ -733,6 +733,6 @@ date_modified: 2024-01-01
             file2.front_matter.as_ref().unwrap().date_modified(),
             Some(test_utils::frontmatter_date_wikilink(base_date).as_str())
         );
-        assert!(file2.persist_reasons.is_empty());
+        assert_eq!(file2.persist_reasons, Vec::new());
     }
 }

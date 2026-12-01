@@ -53,7 +53,7 @@ impl ObsidianRepository {
             if !target_map.contains_key(&lower_target)
                 || wikilink.target.to_lowercase() == wikilink.target
             {
-                target_map.insert(lower_target.clone(), wikilink.target.clone());
+                target_map.insert(lower_target, wikilink.target.clone());
             }
         }
 
@@ -63,7 +63,7 @@ impl ObsidianRepository {
             let lower_target = wikilink.target.to_lowercase();
             if let Some(canonical_target) = target_map.get(&lower_target) {
                 display_text_map
-                    .entry(lower_display_text.clone())
+                    .entry(lower_display_text)
                     .or_default()
                     .insert(canonical_target.clone());
             }
@@ -94,7 +94,7 @@ impl ObsidianRepository {
                         markdown_file
                             .back_populate_matches
                             .ambiguous
-                            .extend(text_matches.clone());
+                            .extend(text_matches);
                     } else {
                         // `text_matches` remains in
                         // `markdown_file.back_populate_matches.unambiguous`.
@@ -986,7 +986,7 @@ Nate was here and so was Nate"
         assert_eq!(markdown_file.content.trim_end(), initial_content);
         assert!(markdown_file.front_matter.is_none());
         assert!(!markdown_file.has_usable_frontmatter());
-        assert!(markdown_file.persist_reasons.is_empty());
+        assert_eq!(markdown_file.persist_reasons, Vec::new());
     }
 
     #[test]

@@ -264,8 +264,7 @@ fn parse_markdown_image_link(raw_link: &str) -> ParsedImageLink {
 
     let alt_text = raw_link
         .find(MARKDOWN_LINK_SEPARATOR)
-        .map(|alt_end| raw_link[IMAGE_LINK_PREFIX.len()..alt_end].to_string())
-        .unwrap_or_default();
+        .map_or_default(|alt_end| raw_link[IMAGE_LINK_PREFIX.len()..alt_end].to_string());
 
     let url_start = raw_link
         .find(MARKDOWN_LINK_SEPARATOR)

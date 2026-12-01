@@ -237,7 +237,7 @@ impl MarkdownFile {
         if let Some(alias_list) = aliases {
             for alias in alias_list {
                 let wikilink = Wikilink {
-                    display_text: alias.clone(),
+                    display_text: alias,
                     target:       filename_wikilink.target.clone(),
                 };
                 wikilinks.valid.push(wikilink);
@@ -489,7 +489,7 @@ mod tests {
 
         let mut markdown_file = test_utils::get_test_markdown_file(file_path);
 
-        assert!(markdown_file.persist_reasons.is_empty());
+        assert_eq!(markdown_file.persist_reasons, Vec::new());
 
         markdown_file.mark_as_back_populated(DEFAULT_TIMEZONE)?;
 
@@ -638,7 +638,7 @@ mod tests {
 
         assert!(result.is_err());
         assert!(markdown_file.front_matter.is_none());
-        assert!(markdown_file.persist_reasons.is_empty());
+        assert_eq!(markdown_file.persist_reasons, Vec::new());
     }
 
     #[test]
