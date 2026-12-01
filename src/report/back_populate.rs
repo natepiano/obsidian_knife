@@ -174,10 +174,7 @@ impl ObsidianRepository {
         let mut matches_by_text: HashMap<String, Vec<BackPopulateMatch>> = HashMap::new();
         for match_info in matches {
             let key = match_info.found_text.to_lowercase();
-            matches_by_text
-                .entry(key)
-                .or_default()
-                .push(match_info);
+            matches_by_text.entry(key).or_default().push(match_info);
         }
 
         // sorted_keys gives BackPopulateTable sections deterministic order.
